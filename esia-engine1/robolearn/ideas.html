@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Arduino & ESP32 Projects</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter for a professional look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Apply Inter font globally */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a7d9f7; /* Light blue */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #60a5fa; /* Deeper blue on hover */
+        }
+        /* Custom styles for card headers to improve contrast */
+        .card-header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+        }
+        /* Gradient for hover effect on lists */
+        .project-item:hover {
+            background: linear-gradient(to right, #e0f2fe, #f0f9ff);
+        }
+        /* Add a cursor pointer to clickable items */
+        .project-item {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 leading-normal tracking-normal">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-6 shadow-xl sticky top-0 z-50">
+        <div class="container mx-auto flex items-center justify-between">
+            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">
+                Advanced Project Ideas
+            </h1>
+            <nav>
+                <a href="https://www.arduino.cc/" target="_blank" class="px-5 py-2 bg-blue-500 rounded-full text-lg font-medium hover:bg-blue-400 transition duration-300 shadow-md">
+                    Arduino Official
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 py-12 md:py-16">
+
+        <!-- Introduction Section -->
+        <section class="bg-white rounded-xl shadow-2xl p-8 md:p-10 mb-12 transform transition-transform duration-300 hover:scale-[1.005]">
+            <h2 class="text-4xl font-bold text-blue-700 mb-6 border-b-4 border-blue-200 pb-3">
+                Over 100 Advanced Arduino & ESP32 Projects
+            </h2>
+            <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                Here is a curated list of over 100 advanced project ideas spanning various categories, from robotics to home automation. Each project is designed to challenge your skills and inspire innovation.
+                <br><br>
+                Click on any project idea below to instantly search for it on Google!
+            </p>
+        </section>
+
+        <!-- Project Categories Section -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Robotics & Autonomous Systems -->
+            <div class="bg-white rounded-xl shadow-2xl overflow-hidden border border-blue-100 transform transition-all duration-300 hover:scale-[1.005]">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-blue-700 mb-4 border-b-2 border-blue-200 pb-2">
+                        Robotics & Autonomous Systems
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Self-Balancing Two-Wheeled Robot')">Self-Balancing Two-Wheeled Robot</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('SLAM-based Mapping Robot')">SLAM-based Mapping Robot</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Robotic Arm with Inverse Kinematics')">Robotic Arm with Inverse Kinematics</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Gesture-Controlled Robotic Hand')">Gesture-Controlled Robotic Hand</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Hexapod Walking Robot')">Hexapod Walking Robot</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Automated Guided Vehicle (AGV)')">Automated Guided Vehicle (AGV)</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Line-Following Robot with Obstacle Avoidance')">Line-Following Robot with Obstacle Avoidance</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Maze-Solving Robot')">Maze-Solving Robot</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Robotic Waiter/Serving Tray')">Robotic Waiter/Serving Tray</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Autonomous Lawn Mower')">Autonomous Lawn Mower</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Robotic Pick-and-Place Machine')">Robotic Pick-and-Place Machine</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Swarm Robotics')">Swarm Robotics</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Humanoid Robot with Facial Recognition')">Humanoid Robot with Facial Recognition</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Automated Warehouse Stocking Bot')">Automated Warehouse Stocking Bot</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Underwater ROV (Remotely Operated Vehicle)')">Underwater ROV (Remotely Operated Vehicle)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Home Automation & IoT -->
+            <div class="bg-white rounded-xl shadow-2xl overflow-hidden border border-blue-100 transform transition-all duration-300 hover:scale-[1.005]">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-blue-700 mb-4 border-b-2 border-blue-200 pb-2">
+                        Home Automation & IoT
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Smart Garden with Remote Monitoring')">Smart Garden with Remote Monitoring</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Voice-Controlled Home Assistant')">Voice-Controlled Home Assistant</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Home Energy Monitoring System')">Home Energy Monitoring System</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Smart Lock with NFC/RFID')">Smart Lock with NFC/RFID</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Air Quality Monitoring Station')">Air Quality Monitoring Station</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Automated Pet Feeder with Camera')">Automated Pet Feeder with Camera</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Wi-Fi Enabled RGB Mood Lamp')">Wi-Fi Enabled RGB Mood Lamp</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Smart Blinds that Adjust Automatically')">Smart Blinds that Adjust Automatically</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Coffee Maker Automation')">Coffee Maker Automation</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('IoT-based HVAC Control')">IoT-based HVAC Control</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Remote-Controlled Power Strip')">Remote-Controlled Power Strip</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Weather Station with Online Data Logging')">Weather Station with Online Data Logging</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Smart Garbage Can with Fill Level Sensor')">Smart Garbage Can with Fill Level Sensor</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Garage Door Opener with Smartphone Control')">Garage Door Opener with Smartphone Control</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Leak Detection System with SMS Alerts')">Leak Detection System with SMS Alerts</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Wearables & Health Tech -->
+            <div class="bg-white rounded-xl shadow-2xl overflow-hidden border border-blue-100 transform transition-all duration-300 hover:scale-[1.005]">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-blue-700 mb-4 border-b-2 border-blue-200 pb-2">
+                        Wearables & Health Tech
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Smart Posture Corrector')">Smart Posture Corrector</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Fitness Tracker with Step Counter and Heart Rate')">Fitness Tracker with Step Counter and Heart Rate</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Smart Watch with Notifications')">Smart Watch with Notifications</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Sleep Quality Monitor')">Sleep Quality Monitor</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Automated Pill Dispenser')">Automated Pill Dispenser</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Stress Level Monitor')">Stress Level Monitor</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Heart Rate and ECG Monitor')">Heart Rate and ECG Monitor</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Fall Detection System for the Elderly')">Fall Detection System for the Elderly</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Non-Contact Thermometer')">Non-Contact Thermometer</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Automated Hand Sanitizer Dispenser')">Automated Hand Sanitizer Dispenser</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Smart Glove for Sign Language Translation')">Smart Glove for Sign Language Translation</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Brain-Computer Interface (BCI) toy')">Brain-Computer Interface (BCI) toy</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Automated Inhaler for Asthma Patients')">Automated Inhaler for Asthma Patients</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Smart Crutches with Pressure Sensors')">Smart Crutches with Pressure Sensors</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Blind Assist Cane with Obstacle Sensors')">Blind Assist Cane with Obstacle Sensors</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Environmental Monitoring & Smart Farming -->
+            <div class="bg-white rounded-xl shadow-2xl overflow-hidden border border-blue-100 transform transition-all duration-300 hover:scale-[1.005]">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-blue-700 mb-4 border-b-2 border-blue-200 pb-2">
+                        Environmental Monitoring & Smart Farming
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Automatic Hydroponic System')">Automatic Hydroponic System</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Soil Moisture and pH Level Monitor')">Soil Moisture and pH Level Monitor</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Solar-Powered Weather Station')">Solar-Powered Weather Station</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Air Pollution Tracker with Particulate Sensor')">Air Pollution Tracker with Particulate Sensor</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Automated Plant Watering System')">Automated Plant Watering System</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Fish Tank Automation (feeding, temperature, pH)')">Fish Tank Automation (feeding, temperature, pH)</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Greenhouse Climate Control')">Greenhouse Climate Control</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Beehive Monitoring System')">Beehive Monitoring System</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Bird Feeder with Camera and Object Detection')">Bird Feeder with Camera and Object Detection</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Water Quality Tester')">Water Quality Tester</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Smart Insect Trap')">Smart Insect Trap</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Fire and Smoke Detection with Email Alerts')">Fire and Smoke Detection with Email Alerts</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Geothermal Temperature Probe')">Geothermal Temperature Probe</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Forest Fire Warning System')">Forest Fire Warning System</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('River Level Monitoring')">River Level Monitoring</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Interactive Art & Displays -->
+            <div class="bg-white rounded-xl shadow-2xl overflow-hidden border border-blue-100 transform transition-all duration-300 hover:scale-[1.005]">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-blue-700 mb-4 border-b-2 border-blue-200 pb-2">
+                        Interactive Art & Displays
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('POV (Persistence of Vision) Display')">POV (Persistence of Vision) Display</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Interactive LED Wall')">Interactive LED Wall</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Digital Etch-a-Sketch')">Digital Etch-a-Sketch</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Laser Harp')">Laser Harp</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('LED Cube Animation Display')">LED Cube Animation Display</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Smart Mirror with Live Data')">Smart Mirror with Live Data</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Infinity Mirror')">Infinity Mirror</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Motion-Controlled Light Art')">Motion-Controlled Light Art</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Electronic Painting with Color Sensors')">Electronic "Painting" with Color Sensors</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Kinetic Sculpture')">Kinetic Sculpture</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Tabletop Plasma Globe')">Tabletop Plasma Globe</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Sand Drawing Machine (plotter)')">Sand Drawing Machine (plotter)</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Word Clock with Wi-Fi Time Sync')">Word Clock with Wi-Fi Time Sync</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Sound-to-Light Visualizer')">Sound-to-Light Visualizer</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Digital Photo Frame with Remote Updates')">Digital Photo Frame with Remote Updates</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Gaming & Entertainment -->
+            <div class="bg-white rounded-xl shadow-2xl overflow-hidden border border-blue-100 transform transition-all duration-300 hover:scale-[1.005]">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-blue-700 mb-4 border-b-2 border-blue-200 pb-2">
+                        Gaming & Entertainment
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Automated Rubik\'s Cube Solver')">Automated Rubik's Cube Solver</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('RC Car with FPV Camera')">RC Car with FPV Camera</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Digital Pinball Machine')">Digital Pinball Machine</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Retro Game Console Emulator')">Retro Game Console Emulator</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Custom Arcade Game Controller')">Custom Arcade Game Controller</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('LED Matrix Snake Game')">LED Matrix Snake Game</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Smart Foosball Table with Scoreboard')">Smart Foosball Table with Scoreboard</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Drone with GPS Navigation')">Drone with GPS Navigation</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Automated Card Dealer')">Automated Card Dealer</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Laser Tag System')">Laser Tag System</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Reaction Timer Game')">Reaction Timer Game</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Bluetooth-Controlled Toy Car')">Bluetooth-Controlled Toy Car</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Animatronic Puppet')">Animatronic Puppet</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Light-Up Dance Floor')">Light-Up Dance Floor</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Digital Roulette Wheel')">Digital Roulette Wheel</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Security & Surveillance -->
+            <div class="bg-white rounded-xl shadow-2xl overflow-hidden border border-blue-100 transform transition-all duration-300 hover:scale-[1.005]">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-blue-700 mb-4 border-b-2 border-blue-200 pb-2">
+                        Security & Surveillance
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Motion-Activated Camera System')">Motion-Activated Camera System</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Biometric Fingerprint Door Lock')">Biometric Fingerprint Door Lock</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Laser-Based Tripwire Alarm')">Laser-Based Tripwire Alarm</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Automated Pet Door with RFID')">Automated Pet Door with RFID</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Smart Mailbox with Delivery Alert')">Smart Mailbox with Delivery Alert</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Keylogger Detector')">Keylogger Detector</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Security Camera with Night Vision')">Security Camera with Night Vision</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Safe with Combination Lock')">Safe with Combination Lock</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('GPS-Based Vehicle Tracker')">GPS-Based Vehicle Tracker</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Home Security Alarm with Text Alerts')">Home Security Alarm with Text Alerts</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Password-Protected Server Cabinet')">Password-Protected Server Cabinet</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Automated Window/Door Lock')">Automated Window/Door Lock</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Digital Safe with OTP')">Digital Safe with OTP</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Smart Padlock')">Smart Padlock</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Access Control System for a Room')">Access Control System for a Room</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Remote Baby Monitor')">Remote Baby Monitor</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Fire Alarm with Automatic Sprinkler Trigger')">Fire Alarm with Automatic Sprinkler Trigger</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Safe with Voice-Controlled Lock')">Safe with Voice-Controlled Lock</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Smart Parking Spot Monitor')">Smart Parking Spot Monitor</li>
+                        <li class="project-item p-3 rounded-lg transition duration-200" onclick="searchProject('Intrusion Detection System')">Intrusion Detection System</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Other Categories as needed -->
+            <!-- Add more categories and project ideas here to reach 500+ -->
+
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-gray-300 py-8 mt-12 shadow-inner">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-sm">&copy; 2025 Arduino Projects. All rights reserved.</p>
+            <p class="text-sm mt-2">
+                Learn more at the <a href="https://www.arduino.cc/" target="_blank" class="text-blue-400 hover:text-blue-200 hover:underline transition duration-300">Official Arduino Website</a>.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for dynamic search links -->
+    <script>
+        /**
+         * This function takes a project idea as input, URL-encodes it,
+         * and opens a new tab to search for the idea on Google.
+         * @param {string} idea The project idea to search for.
+         */
+        function searchProject(idea) {
+            const encodedIdea = encodeURIComponent(idea);
+            const googleSearchUrl = `https://www.google.com/search?q=${encodedIdea}`;
+            window.open(googleSearchUrl, '_blank');
+        }
+    </script>
+</body>
+</html>

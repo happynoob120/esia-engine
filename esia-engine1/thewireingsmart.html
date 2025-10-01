@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            padding: 30px;
+            color: white;
+        }
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        #searchBar {
+            width: 60%;
+            padding: 12px;
+            font-size: 18px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            box-shadow: 0 2px 10px rgba(255,255,255,0.2);
+            text-align: center;
+        }
+        #tutorials {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .tutorial {
+            width: 50%;
+            padding: 12px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 6px;
+            box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+            margin: 8px 0;
+            transition: all 0.3s ease;
+        }
+        .tutorial:hover {
+            background: #ffcc80;
+            transform: scale(1.05);
+        }
+        .tutorial a {
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .gallery {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .gallery img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Tutorial Search</h1>
+    <input type="text" id="searchBar" placeholder="Search tutorials..." oninput="searchTutorials()">
+
+    <div id="tutorials">
+        <div class="tutorial" data-keywords="rain sensor arduino">
+            <a href="all_tutorials/RainSensorBasic.html">Rain Sensor Interfacing with Arduino</a>
+        </div>
+        <div class="tutorial" data-keywords="IR sensor Basic">
+            <a href="all_tutorials/ir_sensor-sensor.html">IR Sensor Basic</a>
+        </div>
+        <div class="tutorial" data-keywords="ultrasonic sensor">
+            <a href="all_tutorials/ultrasonic_basic.html">Ultrasonic Sensor Basic</a>
+        </div>
+        <div class="tutorial" data-keywords="stepper motor arduino">
+            <a href="all_tutorials\stepper_basic.html">Stepper Motor Control with Arduino</a>
+        </div>
+        <div class="tutorial" data-keywords="gy271 sensor tutorial">
+            <a href="all_tutorials/gy_271_basic.html">Arduino With GY-271 Magnetometer</a>
+        </div>        
+    </div>
+
+    <!-- Floating image gallery section -->
+    <div class="gallery">
+        <img src="C:\Users\acer\Downloads\micro_bit_photo_engine.jpg" alt="Tutorial Image 1">
+        <img src="C:\Users\acer\Downloads\ir_sensor_photu_engine.jpg" alt="Tutorial Image 2">
+        <img src="C:\Users\acer\Downloads\rain_sensor_photo_engine.jpg" alt="Tutorial Image 3">
+    </div>
+
+    <script>
+        function searchTutorials() {
+            let input = document.getElementById("searchBar").value.toLowerCase();
+            let tutorials = document.getElementsByClassName("tutorial");
+
+            for (let i = 0; i < tutorials.length; i++) {
+                let keywords = tutorials[i].getAttribute("data-keywords");
+                if (keywords.includes(input) || input === "") {
+                    tutorials[i].style.display = "block";
+                } else {
+                    tutorials[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>

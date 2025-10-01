@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Circle Game</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+        :root {
+            --background-color: #f0f2f5;
+            --canvas-bg: #ffffff;
+            --text-color: #333;
+            --heading-color: #1a237e;
+            --primary-color: #3f51b5;
+            --secondary-color: #f50057;
+            --perfect-circle-color: rgba(63, 81, 181, 0.7);
+            --user-path-color: #000000;
+            --border-color: #d9d9d9;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--canvas-bg);
+            padding: 30px 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h1 {
+            color: var(--heading-color);
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        #gameCanvas {
+            background-color: var(--canvas-bg);
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            cursor: crosshair;
+            touch-action: none; /* Prevents scrolling on touch devices */
+        }
+
+        .results {
+            margin-top: 25px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            height: 50px;
+        }
+        
+        .score {
+            color: var(--primary-color);
+        }
+
+        .score.perfect {
+            color: var(--secondary-color);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        button {
+            font-family: 'Montserrat', sans-serif;
+            margin-top: 15px;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #303f9f;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>How Perfect is Your Circle?</h1>
+        <p>Click and drag on the canvas to draw a circle. Let's see how well you do!</p>
+        <canvas id="gameCanvas" width="500" height="500"></canvas>
+        <div class="results">
+            <span id="scoreDisplay"></span>
+        </div>
+        <button id="resetButton">Try Again</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const resetButton = document.getElementById('resetButton');
+
+        let isDrawing = false;
+        let points = [];
+
+        // Get CSS variables
+        const root = document.documentElement;
+        const style = getComputedStyle(root);
+        const userPathColor = style.getPropertyValue('--user-path-color').trim();
+        const perfectCircleColor = style.getPropertyValue('--perfect-circle-color').trim();
+
+        // Resize canvas to fit container while maintaining aspect ratio
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            const size = Math.min(container.clientWidth - 80, 500);
+            canvas.width = size;
+            canvas.height = size;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        
+
+        function getPosition(event) {
+            const rect = canvas.getBoundingClientRect();
+            // Handle touch events
+            if (event.touches && event.touches.length > 0) {
+                return {
+                    x: event.touches[0].clientX - rect.left,
+                    y: event.touches[0].clientY - rect.top
+                };
+            }
+            // Handle mouse events
+            return {
+                x: event.clientX - rect.left,
+                y: event.clientY - rect.top
+            };
+        }
+
+        function startDrawing(event) {
+            isDrawing = true;
+            clearCanvas();
+            points = [getPosition(event)];
+        }
+
+        function draw(event) {
+            if (!isDrawing) return;
+            const pos = getPosition(event);
+            points.push(pos);
+
+            ctx.strokeStyle = userPathColor;
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, points[0].y);
+            for (let i = 1; i < points.length; i++) {
+                ctx.lineTo(points[i].x, points[i].y);
+            }
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            if (!isDrawing) return;
+            isDrawing = false;
+            if (points.length > 10) {
+                analyzeShape();
+            } else {
+                scoreDisplay.textContent = "Draw a bigger circle!";
+            }
+        }
+
+        function analyzeShape() {
+            // 1. Find the centroid (average point)
+            let sumX = 0, sumY = 0;
+            points.forEach(p => {
+                sumX += p.x;
+                sumY += p.y;
+            });
+            const centroid = { x: sumX / points.length, y: sumY / points.length };
+
+            // 2. Calculate the average radius
+            let radiusSum = 0;
+            points.forEach(p => {
+                radiusSum += Math.sqrt(Math.pow(p.x - centroid.x, 2) + Math.pow(p.y - centroid.y, 2));
+            });
+            const avgRadius = radiusSum / points.length;
+
+            // 3. Calculate the deviation from the average radius
+            let deviationSum = 0;
+            points.forEach(p => {
+                const radius = Math.sqrt(Math.pow(p.x - centroid.x, 2) + Math.pow(p.y - centroid.y, 2));
+                deviationSum += Math.pow(radius - avgRadius, 2);
+            });
+            
+            const avgDeviation = Math.sqrt(deviationSum / points.length);
+
+            // 4. Calculate score (lower deviation is better)
+            // The formula is heuristic, adjusted for a good feel.
+            const score = Math.max(0, 100 - (avgDeviation / avgRadius) * 200);
+
+            displayResults(score.toFixed(1), centroid, avgRadius);
+        }
+
+        function displayResults(score, centroid, radius) {
+            // Draw the user's path again
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = userPathColor;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, points[0].y);
+            for (let i = 1; i < points.length; i++) {
+                ctx.lineTo(points[i].x, points[i].y);
+            }
+            ctx.stroke();
+
+            // Draw the perfect circle
+            ctx.strokeStyle = perfectCircleColor;
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(centroid.x, centroid.y, radius, 0, 2 * Math.PI);
+            ctx.stroke();
+
+            // Display score
+            scoreDisplay.innerHTML = `Your Score: <span class="score">${score}%</span>`;
+            const scoreSpan = scoreDisplay.querySelector('.score');
+            if (parseFloat(score) >= 99.0) {
+                scoreSpan.classList.add('perfect');
+                scoreSpan.textContent = `${score}% - Perfect!`;
+            } else if (parseFloat(score) >= 95.0) {
+                scoreSpan.textContent = `${score}% - Amazing!`;
+            } else if (parseFloat(score) >= 90.0) {
+                scoreSpan.textContent = `${score}% - Great!`;
+            }
+        }
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            scoreDisplay.innerHTML = '';
+            scoreDisplay.classList.remove('perfect');
+            points = [];
+        }
+
+        // Event Listeners
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseleave', stopDrawing);
+
+        canvas.addEventListener('touchstart', startDrawing);
+        canvas.addEventListener('touchmove', draw);
+        canvas.addEventListener('touchend', stopDrawing);
+
+        resetButton.addEventListener('click', clearCanvas);
+
+        // Initial setup
+        resizeCanvas();
+    </script>
+
+</body>
+</html>

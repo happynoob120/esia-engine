@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Document Editor</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://unpkg.com/html-docx-js/dist/html-docx.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@400;600;700&display=swap');
+
+    :root {
+        --primary-color: #0052D4;
+        --primary-hover: #003a9a;
+        --background-color: #f8f9fa;
+        --surface-color: #ffffff;
+        --text-color: #212529;
+        --border-color: #dee2e6;
+        --shadow-color: rgba(0, 0, 0, 0.08);
+        --font-primary: 'Montserrat', sans-serif;
+        --font-secondary: 'Lato', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-secondary);
+      background: var(--background-color);
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      color: var(--text-color);
+    }
+
+    h2 {
+      font-family: var(--font-primary);
+      color: var(--primary-color);
+    }
+
+    .tab {
+      overflow: hidden;
+      background-color: var(--surface-color);
+      border-radius: 8px;
+      margin: 20px auto;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 2px 8px var(--shadow-color);
+      max-width: 90%;
+    }
+
+    .tab button {
+      background-color: inherit;
+      float: left;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 14px 20px;
+      transition: 0.3s;
+      font-size: 16px;
+      font-family: var(--font-primary);
+      font-weight: 600;
+      color: var(--primary-color);
+      border-radius: 6px;
+    }
+
+    .tab button:hover {
+      background-color: #e9ecef;
+    }
+
+    .tab button.active {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .tabcontent {
+      display: none;
+      padding: 20px;
+      border-top: none;
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      max-width: 90%;
+      margin: -21px auto 20px auto;
+    }
+
+    .editor-container {
+      width: 90%;
+      margin: 20px auto;
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 12px var(--shadow-color);
+    }
+
+    .editor {
+      width: 100%;
+      height: 500px;
+      border: 1px solid var(--border-color);
+      padding: 15px;
+      overflow-y: auto;
+      background: #fff;
+      font-size: 16px;
+      text-align: left;
+      border-radius: 5px;
+    }
+    .editor:focus {
+        outline: 2px solid var(--primary-color);
+    }
+
+    .control-group {
+      margin: 5px 10px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .control-group label {
+      font-size: 14px;
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .control-group select,
+    .control-group input[type="color"],
+    .control-group button {
+      padding: 8px 12px;
+      margin: 0 3px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background-color: var(--surface-color);
+      color: var(--text-color);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .control-group button {
+        background-color: var(--primary-color);
+        color: white;
+        font-weight: 600;
+    }
+
+    .control-group button:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    
+    .control-group select:focus,
+    .control-group input[type="color"]:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(0, 82, 212, 0.2);
+    }
+
+    ul.custom-list {
+      list-style-type: none;
+      padding-left: 20px;
+    }
+
+    ul.custom-list li::before {
+      content: attr(data-marker) " ";
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+<h2>Document Editor <i>by esia engine </i></h2>
+  
+  <!-- Tab Navigation -->
+  <div class="tab">
+    <button class="tablinks" onclick="openTab(event, 'Formatting')" id="defaultOpen">Formatting</button>
+    <button class="tablinks" onclick="openTab(event, 'Paragraph')">Paragraph</button>
+    <button class="tablinks" onclick="openTab(event, 'ListsTables')">Lists & Tables</button>
+    <button class="tablinks" onclick="openTab(event, 'Insert')">Insert</button>
+    <button class="tablinks" onclick="openTab(event, 'Document')">Document</button>
+  </div>
+
+  <!-- Formatting Tab -->
+  <div id="Formatting" class="tabcontent">
+    <div class="control-group">
+      <label for="fontSelect">Font:</label>
+      <select id="fontSelect" onchange="execCmd('fontName', this.value)">
+        <!-- 50+ Font Options with Preview -->
+        <option value="Arial" style="font-family: Arial;">Arial</option>
+        <option value="Arial Black" style="font-family: 'Arial Black';">Arial Black</option>
+        <option value="Comic Sans MS" style="font-family: 'Comic Sans MS';">Comic Sans MS</option>
+        <option value="Impact" style="font-family: Impact;">Impact</option>
+        <option value="Times New Roman" style="font-family: 'Times New Roman';">Times New Roman</option>
+        <option value="Trebuchet MS" style="font-family: 'Trebuchet MS';">Trebuchet MS</option>
+        <option value="Verdana" style="font-family: Verdana;">Verdana</option>
+        <option value="Tahoma" style="font-family: Tahoma;">Tahoma</option>
+        <option value="Calibri" style="font-family: Calibri;">Calibri</option>
+        <option value="Candara" style="font-family: Candara;">Candara</option>
+        <option value="Corbel" style="font-family: Corbel;">Corbel</option>
+        <option value="Consolas" style="font-family: Consolas;">Consolas</option>
+        <option value="Courier New" style="font-family: 'Courier New';">Courier New</option>
+        <option value="Georgia" style="font-family: Georgia;">Georgia</option>
+        <option value="Palatino Linotype" style="font-family: 'Palatino Linotype';">Palatino Linotype</option>
+        <option value="Garamond" style="font-family: Garamond;">Garamond</option>
+        <option value="Book Antiqua" style="font-family: 'Book Antiqua';">Book Antiqua</option>
+        <option value="Century Gothic" style="font-family: 'Century Gothic';">Century Gothic</option>
+        <option value="Lucida Sans Unicode" style="font-family: 'Lucida Sans Unicode';">Lucida Sans Unicode</option>
+        <option value="Lucida Console" style="font-family: 'Lucida Console';">Lucida Console</option>
+        <option value="Franklin Gothic Medium" style="font-family: 'Franklin Gothic Medium';">Franklin Gothic Medium</option>
+        <option value="Baskerville" style="font-family: Baskerville;">Baskerville</option>
+        <option value="Cambria" style="font-family: Cambria;">Cambria</option>
+        <option value="Gill Sans" style="font-family: 'Gill Sans';">Gill Sans</option>
+        <option value="Optima" style="font-family: Optima;">Optima</option>
+        <option value="Didot" style="font-family: Didot;">Didot</option>
+        <option value="Bodoni" style="font-family: Bodoni;">Bodoni</option>
+        <option value="Copperplate" style="font-family: Copperplate;">Copperplate</option>
+        <option value="Lucida Bright" style="font-family: 'Lucida Bright';">Lucida Bright</option>
+        <option value="Bookman Old Style" style="font-family: 'Bookman Old Style';">Bookman Old Style</option>
+        <option value="Century Schoolbook" style="font-family: 'Century Schoolbook';">Century Schoolbook</option>
+        <option value="Constantia" style="font-family: Constantia;">Constantia</option>
+        <option value="Futura" style="font-family: Futura;">Futura</option>
+        <option value="Geneva" style="font-family: Geneva;">Geneva</option>
+        <option value="Hoefler Text" style="font-family: 'Hoefler Text';">Hoefler Text</option>
+        <option value="Monaco" style="font-family: Monaco;">Monaco</option>
+        <option value="Myriad Pro" style="font-family: 'Myriad Pro';">Myriad Pro</option>
+        <option value="Segoe UI" style="font-family: 'Segoe UI';">Segoe UI</option>
+        <option value="Stencil" style="font-family: Stencil;">Stencil</option>
+        <option value="Sylfaen" style="font-family: Sylfaen;">Sylfaen</option>
+        <option value="Univers" style="font-family: Univers;">Univers</option>
+        <option value="Utopia" style="font-family: Utopia;">Utopia</option>
+        <option value="Lucida Sans" style="font-family: 'Lucida Sans';">Lucida Sans</option>
+        <option value="Roboto" style="font-family: Roboto;">Roboto</option>
+        <option value="Lato" style="font-family: Lato;">Lato</option>
+        <option value="Open Sans" style="font-family: 'Open Sans';">Open Sans</option>
+        <option value="Oswald" style="font-family: Oswald;">Oswald</option>
+        <option value="Merriweather" style="font-family: Merriweather;">Merriweather</option>
+        <option value="Montserrat" style="font-family: Montserrat;">Montserrat</option>
+        <option value="Raleway" style="font-family: Raleway;">Raleway</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="fontSizeSelect">Font Size:</label>
+      <select id="fontSizeSelect" onchange="changeFontSize(this.value)">
+        <option value="8">8px</option>
+        <option value="10">10px</option>
+        <option value="12">12px</option>
+        <option value="14">14px</option>
+        <option value="16">16px</option>
+        <option value="18">18px</option>
+        <option value="20">20px</option>
+        <option value="24">24px</option>
+        <option value="28">28px</option>
+        <option value="32">32px</option>
+        <option value="36">36px</option>
+        <option value="40">40px</option>
+        <option value="48">48px</option>
+        <option value="56">56px</option>
+        <option value="64">64px</option>
+        <option value="72">72px</option>
+        <option value="80">80px</option>
+        <option value="96">96px</option>
+        <option value="120">120px</option>
+        <option value="200">200px</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="txtColor">Text Color:</label>
+      <input type="color" id="txtColor" onchange="execCmd('foreColor', this.value)">
+    </div>
+    <div class="control-group">
+      <label for="bgColor">Highlight Color:</label>
+      <input type="color" id="bgColor" onchange="execCmd('hiliteColor', this.value)">
+    </div>
+    <div class="control-group">
+      <button onclick="execCmd('bold')" title="Bold"><b>B</b></button>
+      <button onclick="execCmd('italic')" title="Italic"><i>I</i></button>
+      <button onclick="execCmd('underline')" title="Underline"><u>U</u></button>
+      <button onclick="execCmd('strikeThrough')" title="Strikethrough"><s>S</s></button>
+      <button onclick="execCmd('subscript')" title="Subscript">X<sub>2</sub></button>
+      <button onclick="execCmd('superscript')" title="Superscript">X<sup>2</sup></button>
+    </div>
+  </div>
+
+  <!-- Paragraph Tab -->
+  <div id="Paragraph" class="tabcontent">
+    <div class="control-group">
+      <button onclick="execCmd('justifyLeft')" title="Align Left">Align Left</button>
+      <button onclick="execCmd('justifyCenter')" title="Align Center">Center</button>
+      <button onclick="execCmd('justifyRight')" title="Align Right">Align Right</button>
+      <button onclick="execCmd('justifyFull')" title="Justify">Justify</button>
+    </div>
+    <div class="control-group">
+      <button onclick="execCmd('indent')" title="Increase Indent">Indent</button>
+      <button onclick="execCmd('outdent')" title="Decrease Indent">Outdent</button>
+    </div>
+  </div>
+
+  <!-- Lists & Tables Tab -->
+  <div id="ListsTables" class="tabcontent">
+    <div class="control-group">
+      <label for="listSelect">List Type:</label>
+      <select id="listSelect" onchange="handleList(this.value)">
+        <option value="">Select List Type</option>
+        <option value="bullet">Bullet List</option>
+        <option value="numbered">Numbered List</option>
+        <option value="plus">Plus List</option>
+        <option value="cross">Cross List</option>
+        <option value="check">Check List</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <button onclick="insertTable()">Insert Table</button>
+    </div>
+  </div>
+
+  <!-- Insert Tab -->
+  <div id="Insert" class="tabcontent">
+    <div class="control-group">
+      <button onclick="insertImage()">Insert Image</button>
+    </div>
+    <div class="control-group">
+      <button onclick="insertLink()">Insert Link</button>
+    </div>
+  </div>
+
+  <!-- Document Tab -->
+  <div id="Document" class="tabcontent">
+    <div class="control-group">
+      <button onclick="execCmd('undo')" title="Undo">Undo</button>
+      <button onclick="execCmd('redo')" title="Redo">Redo</button>
+    </div>
+    <div class="control-group">
+      <button onclick="saveFile('txt')">Save as TXT</button>
+      <button onclick="saveFile('pdf')">Save as PDF</button>
+      <button onclick="saveFile('docx')">Save as DOCX</button>
+    </div>
+    
+  </div>
+
+  <!-- Editor Area -->
+  <div class="editor-container">
+    <div class="editor" contenteditable="true" id="editor">
+      <p>Start writing your document here...</p>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching
+    function openTab(evt, tabName) {
+      var i, tabcontent, tablinks;
+      tabcontent = document.getElementsByClassName("tabcontent");
+      for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+      }
+      tablinks = document.getElementsByClassName("tablinks");
+      for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+      }
+      document.getElementById(tabName).style.display = "block";
+      evt.currentTarget.className += " active";
+    }
+    // Open default tab
+    document.getElementById("defaultOpen").click();
+    
+    // Execute rich-text commands
+    function execCmd(command, value = null) {
+      document.execCommand(command, false, value);
+    }
+    
+    // Change font size using execCommand("fontSize",...) as a placeholder
+    function changeFontSize(size) {
+      document.execCommand("fontSize", false, "7");
+      var fonts = document.getElementsByTagName("font");
+      for (var i = 0; i < fonts.length; i++) {
+        if (fonts[i].getAttribute("size") === "7") {
+          fonts[i].removeAttribute("size");
+          fonts[i].style.fontSize = size + "px";
+        }
+      }
+    }
+    
+    // Handle list insertion
+    function handleList(type) {
+      if (type === "bullet") {
+        execCmd("insertUnorderedList");
+      } else if (type === "numbered") {
+        execCmd("insertOrderedList");
+      } else if (type === "plus" || type === "cross" || type === "check") {
+        var marker = "";
+        if (type === "plus") marker = "+";
+        else if (type === "cross") marker = "✖";
+        else if (type === "check") marker = "✔";
+        insertCustomList(marker);
+      }
+      document.getElementById("listSelect").value = "";
+    }
+    
+    function insertCustomList(marker) {
+      var listHTML = '<ul class="custom-list"><li data-marker="' + marker + '">Item</li></ul>';
+      document.execCommand("insertHTML", false, listHTML);
+    }
+    
+    // Insert table
+    function insertTable() {
+      var rows = prompt("Enter number of rows:", "2");
+      var cols = prompt("Enter number of columns:", "2");
+      if (rows && cols) {
+        var table = '<table border="1" style="border-collapse: collapse; width:100%;">';
+        for (var i = 0; i < rows; i++) {
+          table += '<tr>';
+          for (var j = 0; j < cols; j++) {
+            table += '<td style="padding:5px;">&nbsp;</td>';
+          }
+          table += '</tr>';
+        }
+        table += '</table>';
+        document.execCommand("insertHTML", false, table);
+      }
+    }
+    
+    // Insert image from URL
+    function insertImage() {
+      var url = prompt("Enter image URL:");
+      if (url) {
+        execCmd("insertImage", url);
+      }
+    }
+    
+    // Insert link
+    function insertLink() {
+      var url = prompt("Enter URL:");
+      if (url) {
+        execCmd("createLink", url);
+      }
+    }
+    
+    // Save file (TXT, PDF, DOCX)
+    function saveFile(type) {
+      const editor = document.getElementById("editor");
+      const content = editor.innerHTML;
+
+      if (type === "txt") {
+        const blob = new Blob([editor.innerText], { type: "text/plain" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "document.txt";
+        link.click();
+        URL.revokeObjectURL(link.href);
+      } else if (type === "pdf") {
+        const opt = {
+          margin:       1,
+          filename:     'document.pdf',
+          image:        { type: 'jpeg', quality: 0.98 },
+          html2canvas:  { scale: 2 },
+          jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+        };
+        html2pdf().from(content).set(opt).save();
+      } else if (type === "docx") {
+        const converted = htmlDocx.asBlob(content);
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(converted);
+        link.download = "document.docx";
+        link.click();
+        URL.revokeObjectURL(link.href);
+      }
+    }
+  </script>
+</body>
+</html>

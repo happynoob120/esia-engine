@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arduino Serial Monitor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #000000, #a049a0);
+            padding: 30px;
+            color: white;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        #output {
+            width: 90%;
+            height: 280px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            background: #222;
+            color: #fff;
+            padding: 10px;
+            resize: none;
+            overflow-y: auto;
+            display: block;
+            margin: auto;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .connect-btn {
+            background: #28a745;
+            color: white;
+        }
+        .disconnect-btn {
+            background: #dc3545;
+            color: white;
+        }
+        button:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Arduino Serial Monitor</h1><br>
+    
+    <div class="buttons">
+        <button class="connect-btn" onclick="connectSerial()">Connect to Arduino</button>
+        <button class="disconnect-btn" onclick="disconnectSerial()">Disconnect</button>
+    </div><br><br>
+
+    <textarea id="output" readonly></textarea>
+
+    <script>
+        let port, reader;
+        let isConnected = false;
+        let textDecoder = new TextDecoder();
+        
+        async function connectSerial() {
+            try {
+                port = await navigator.serial.requestPort();
+                await port.open({ baudRate: 9600 });
+                reader = port.readable.getReader();
+                isConnected = true;
+                const outputArea = document.getElementById("output");
+
+                while (isConnected) {
+                    const { value, done } = await reader.read();
+                    if (done) break;
+                    
+                    let text = textDecoder.decode(value);  
+                    outputArea.value += text;  // Append received data
+                    outputArea.scrollTop = outputArea.scrollHeight; // Auto-scroll
+                }
+            } catch (error) {
+                alert("Failed to connect: " + error);
+            }
+        }
+
+        async function disconnectSerial() {
+            try {
+                if (reader) {
+                    await reader.cancel();
+                    await reader.releaseLock();
+                }
+                if (port) {
+                    await port.close();
+                    port = null; 
+                }
+                isConnected = false;
+                alert("Disconnected from Arduino!");
+            } catch (error) {
+                alert("Error while disconnecting: " + error);
+            }
+        }
+    </script>
+
+</body>
+</html>

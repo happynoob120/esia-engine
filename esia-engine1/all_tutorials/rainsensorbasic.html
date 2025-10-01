@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rain Sensor with Arduino - Complete Tutorial</title>
+    <style>
+        body { 
+            font-family: 'Arial', sans-serif; 
+            margin: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        .container { 
+            max-width: 850px; 
+            margin: auto; 
+            background: white; 
+            padding: 20px; 
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 { 
+            color: #007bff;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+        }
+        ul { padding-left: 20px; }
+        .diagram { 
+            text-align: center; 
+            margin: 20px 0;
+        }
+        .diagram img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .code-container {
+            position: relative;
+            background: #2e2e2e;
+            padding: 15px;
+            border-radius: 6px;
+            color: white;
+            font-family: 'Courier New', monospace;
+            overflow: auto;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 5px;
+        }
+        .copy-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Interfacing Rain Sensor with Arduino</h1>
+
+        <h2>1. Introduction</h2>
+        <p>A rain sensor detects rainfall and provides output based on wetness levels. This tutorial explains how to interface a **rain sensor with Arduino** and trigger alerts using an **LED and a buzzer** when rain is detected.</p>
+
+        <h2>2. Components Needed</h2>
+        <ul>
+            <li>Arduino Uno</li>
+            <li>Rain Sensor Module (FC-37 or YL-83)</li>
+            <li>LED</li>
+            <li>Buzzer</li>
+            <li>Resistor (220Ω)</li>
+            <li>Jumper Wires</li>
+            <li>Breadboard</li>
+        </ul>
+
+        <h2>3. Circuit Diagram</h2>
+        <div class="diagram">
+            <img src="C:\Users\acer\OneDrive\Documents\all_codes_arduino\rain_sensor_basic\rain_sensor_basic_circuit.png" alt="Rain Sensor Circuit">
+        </div>
+
+        <h2>4. Connections</h2>
+        <p>Connect the rain sensor as follows:</p>
+        <ul>
+            <li><b>VCC →</b> Arduino **5V**</li>
+            <li><b>GND →</b> Arduino **GND**</li>
+            <li><b>DO (Digital Output) →</b> Arduino **D2**</li>
+            <li><b>AO (Analog Output) →</b> Arduino **A0** (optional for intensity)</li>
+            <li><b>LED Anode →</b> Arduino **D8**</li>
+            <li><b>Buzzer →</b> Arduino **D9**</li>
+        </ul>
+
+        <h2>5. Arduino Code</h2>
+
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode()">Copy Code</button>
+            <pre id="codeBlock">
+#include <Arduino.h>
+
+int rainPin = A0;
+int ledPin = 8;
+int buzzerPin = 9;
+
+void setup() {
+    Serial.begin(9600);
+    pinMode(rainPin, INPUT);
+    pinMode(ledPin, OUTPUT);
+    pinMode(buzzerPin, OUTPUT);
+}
+
+void loop() {
+    int rainValue = analogRead(rainPin);
+
+    Serial.print("Rain Sensor Value: ");
+    Serial.println(rainValue);
+
+    if (rainValue < 600) { // Heavy Rain Detected
+        Serial.println("Heavy Rain! Alert ON");
+        digitalWrite(ledPin, HIGH);
+        digitalWrite(buzzerPin, HIGH);
+    } else {
+        Serial.println("No Rain");
+        digitalWrite(ledPin, LOW);
+        digitalWrite(buzzerPin, LOW);
+    }
+    
+    delay(500);
+}
+            </pre>
+        </div>
+
+        <script>
+            function copyCode() {
+                let codeText = document.getElementById("codeBlock").innerText;
+                navigator.clipboard.writeText(codeText).then(() => {
+                    alert("Code copied to clipboard!");
+                }).catch(err => {
+                    console.error("Failed to copy code:", err);
+                });
+            }
+        </script>
+
+        <h2>6. How It Works</h2>
+        <p>The rain sensor module outputs a **lower analog value** when it detects water droplets, allowing Arduino to process rainfall intensity.</p>
+        <ul>
+            <li>If rain value is < **600** → **Heavy rain detected**, LED and buzzer turn **ON**.</li>
+            <li>If rain value is > **600** → **No rain detected**, LED and buzzer turn **OFF**.</li>
+        </ul>
+
+        <h2>7. Applications</h2>
+        <ul>
+            <li>Smart rain alert systems</li>
+            <li>Automatic window closing mechanism</li>
+            <li>Rainwater harvesting automation</li>
+        </ul>
+    </div>
+
+</body>
+</html>

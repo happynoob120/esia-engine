@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multipurpose Live Code Editor</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Set up Inter font and ensure full height */
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Prevent body scroll, layout handles content */
+        }
+        /* Style for the code input areas */
+        textarea {
+            resize: none;
+            outline: none;
+            /* Hide scrollbar for a cleaner look */
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        textarea::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+        /* Custom styles for the active tab indicator */
+        .tab-active {
+            color: #ffffff;
+            border-bottom: 3px solid #6366f1; /* Indigo-500 */
+        }
+        /* Ensure the main container fills the viewport */
+        #main-container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Responsive layout for editor and preview panes */
+        @media (min-width: 768px) {
+            #editor-preview-split {
+                flex-direction: row;
+                flex-grow: 1;
+            }
+            #editor-pane {
+                height: 100%; /* Full height of the split container */
+            }
+            #preview-pane {
+                height: 100%; /* Full height of the split container */
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+    <div id="main-container">
+
+        <!-- Header and Controls -->
+        <header class="flex justify-between items-center p-4 bg-gray-800 shadow-lg border-b border-gray-700">
+            <h1 class="text-xl font-bold text-indigo-400">Live Code Playground</h1>
+            <button id="refreshButton" 
+                    class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-md transition duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-75 disabled:opacity-50"
+                    title="Run Code (Ctrl/Cmd + R)"
+                    disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0116.828 4.996.75.75 0 01-.132.067C19.467 10.61 17 9.5 17 9.5c.34 2.115-1.554 4.195-3.513 4.453-.19.026-.38.038-.568.038a7.012 7.012 0 01-7-7v2.101a1 1 0 01-2 0V3a1 1 0 011-1zM7 8a1 1 0 000 2h3a1 1 0 100-2H7z" clip-rule="evenodd" />
+                </svg>
+                Run Code
+            </button>
+        </header>
+
+        <!-- Editor and Preview Split Container -->
+        <div id="editor-preview-split" class="flex flex-col md:flex-row flex-grow" style="max-height: calc(100vh - 64px);">
+            
+            <!-- Editor Pane (Left/Top) -->
+            <div id="editor-pane" class="w-full md:w-1/2 flex flex-col bg-gray-900 border-r border-gray-700">
+                
+                <!-- Tab Controls -->
+                <div class="flex border-b border-gray-700">
+                    <button class="tab-button tab-active px-4 py-2 text-sm font-medium transition duration-150" data-target="html">
+                        HTML (<span class="text-indigo-400">&lt;/&gt;</span>)
+                    </button>
+                    <button class="tab-button px-4 py-2 text-sm font-medium text-gray-400 hover:text-white transition duration-150" data-target="css">
+                        CSS (<span class="text-indigo-400">#</span>)
+                    </button>
+                    <button class="tab-button px-4 py-2 text-sm font-medium text-gray-400 hover:text-white transition duration-150" data-target="js">
+                        JavaScript (<span class="text-indigo-400">{}</span>)
+                    </button>
+                </div>
+
+                <!-- Code Editors -->
+                <div class="flex-grow relative">
+                    <textarea id="html-editor" placeholder="Type your HTML structure here..." class="editor-content absolute inset-0 w-full h-full p-4 bg-gray-900 text-yellow-300 font-mono text-sm leading-relaxed" spellcheck="false" data-mode="html">
+<div class="p-8 text-center text-gray-800">
+    <h1 class="text-4xl font-extrabold mb-4">Hello World!</h1>
+    <p class="text-lg">This is your live preview. Add some CSS and JS!</p>
+    <button id="myButton" class="mt-6 px-6 py-2 bg-indigo-500 text-white rounded-lg shadow-lg hover:bg-indigo-600 transition">
+        Click Me
+    </button>
+</div></textarea>
+                    
+                    <textarea id="css-editor" placeholder="Type your CSS styles here..." class="editor-content hidden absolute inset-0 w-full h-full p-4 bg-gray-900 text-green-300 font-mono text-sm leading-relaxed" spellcheck="false" data-mode="css">
+body {
+    background-color: #f0f4f8;
+    padding: 20px;
+    margin: 0;
+    font-family: sans-serif;
+}
+.text-gray-800 {
+    color: #1f2937;
+}
+</textarea>
+                    
+                    <textarea id="js-editor" placeholder="Type your JavaScript here..." class="editor-content hidden absolute inset-0 w-full h-full p-4 bg-gray-900 text-blue-300 font-mono text-sm leading-relaxed" spellcheck="false" data-mode="js">
+document.getElementById('myButton').addEventListener('click', function() {
+    alert('Button clicked! This is only for demonstration. Avoid using standard alert() in final apps.');
+    // Note: The alert() function will work here because it runs in the iframe, 
+    // but generally should be replaced with a custom message box in production.
+});</textarea>
+                </div>
+            </div>
+
+            <!-- Preview Pane (Right/Bottom) -->
+            <div id="preview-pane" class="w-full md:w-1/2 flex flex-col bg-white overflow-hidden shadow-2xl">
+                <iframe id="live-preview" class="flex-grow w-full h-full bg-white"></iframe>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const htmlEditor = document.getElementById('html-editor');
+        const cssEditor = document.getElementById('css-editor');
+        const jsEditor = document.getElementById('js-editor');
+        const livePreview = document.getElementById('live-preview');
+        const refreshButton = document.getElementById('refreshButton');
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const editorContents = document.querySelectorAll('.editor-content');
+        
+        // State for tracking the current editor mode
+        let currentMode = 'html';
+
+        /**
+         * Debounce function to limit how often a function is called.
+         * We'll use this to prevent the iframe from refreshing on every single keystroke.
+         */
+        function debounce(func, timeout = 500) {
+            let timer;
+            return (...args) => {
+                clearTimeout(timer);
+                timer = setTimeout(() => { func.apply(this, args); }, timeout);
+            };
+        }
+
+        /**
+         * 1. Gathers code from all three editors.
+         * 2. Constructs the full HTML document.
+         * 3. Writes the compiled code to the iframe.
+         */
+        const compileAndRender = () => {
+            const htmlCode = htmlEditor.value;
+            const cssCode = cssEditor.value;
+            const jsCode = jsEditor.value;
+
+            // Construct the complete HTML document string
+            const combinedCode = `
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <title>Preview</title>
+                    <style>${cssCode}</style>
+                    <script src="https://cdn.tailwindcss.com"></script>
+                </head>
+                <body>
+                    ${htmlCode}
+                    <script>
+                        // Wrap JS code in a function to ensure it runs after the DOM is ready
+                        window.onload = function() {
+                            try {
+                                ${jsCode}
+                            } catch (error) {
+                                console.error('JavaScript execution error in preview:', error);
+                                // Display error in a way that doesn't break the preview
+                                const errorDiv = document.createElement('div');
+                                errorDiv.style.cssText = 'position: fixed; top: 10px; right: 10px; background: red; color: white; padding: 5px; border-radius: 5px; font-family: sans-serif; z-index: 1000;';
+                                errorDiv.textContent = 'JS Error: See Console for details.';
+                                document.body.appendChild(errorDiv);
+                            }
+                        };
+                    </script>
+                </body>
+                </html>
+            `;
+            
+            // Write the combined code to the iframe document
+            livePreview.srcdoc = combinedCode;
+        };
+
+        // Initialize the debounce function for live typing
+        const debouncedRender = debounce(compileAndRender, 1000);
+
+        // Event listeners for real-time typing updates
+        [htmlEditor, cssEditor, jsEditor].forEach(editor => {
+            editor.addEventListener('input', () => {
+                // compileAndRender(); // Can be too aggressive, let's use the button/debounce
+                debouncedRender();
+            });
+        });
+
+        // Event listener for the manual Refresh button
+        refreshButton.addEventListener('click', compileAndRender);
+
+        // Keybindings for instant refresh (Ctrl/Cmd + R)
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'r' && (event.ctrlKey || event.metaKey)) {
+                event.preventDefault(); // Prevent browser refresh
+                compileAndRender();
+            }
+        });
+
+        // Tab Switching Logic
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetMode = button.getAttribute('data-target');
+                currentMode = targetMode;
+
+                // 1. Update tab button styles
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('tab-active');
+                    btn.classList.remove('text-white');
+                    btn.classList.add('text-gray-400', 'hover:text-white');
+                });
+                button.classList.add('tab-active', 'text-white');
+                button.classList.remove('text-gray-400', 'hover:text-white');
+
+                // 2. Switch editor content display
+                editorContents.forEach(content => {
+                    if (content.getAttribute('data-mode') === targetMode) {
+                        content.classList.remove('hidden');
+                    } else {
+                        content.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Initial setup on load
+        window.onload = function() {
+            // Enable the button once the app is loaded
+            refreshButton.disabled = false;
+            // Run the compiler once to show the initial code
+            compileAndRender(); 
+        };
+    </script>
+
+</body>
+</html>

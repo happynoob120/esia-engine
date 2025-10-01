@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest News</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .news-container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        .news-item {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+        }
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="news-container">
+        <h2>Latest News</h2>
+        <div id="news">Fetching latest news...</div>
+    </div>
+
+    <script>
+        const apiKey = 'b8e5a630c09add51c32498386c2351cd';
+        const url = `http://api.mediastack.com/v1/news?access_key=${apiKey}&countries=in&languages=en&limit=10`;
+
+        fetch(url)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`API request failed with status ${response.status}. Please check the API key and network connection.`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (!data.data || data.data.length === 0) {
+                    throw new Error("API response was successful, but no articles were found.");
+                }
+
+                document.getElementById('news').innerHTML = data.data.map(article => `
+                    <div class="news-item">
+                        <h3>${article.title}</h3>
+                        <img src="${article.image || ''}" alt="Article Image" style="max-width: 100%; border-radius: 5px; margin-bottom: 10px;" onerror="this.style.display='none'">
+                        <p>${article.description || 'No description available'}</p>
+                        <a href="${article.url}" target="_blank">Read more</a>
+                    </div>
+                `).join('');
+            })
+            .catch(error => {
+                console.error("Error fetching news:", error);
+                document.getElementById('news').innerHTML = `<p style="color:red;"><b>Error loading news:</b> ${error.message}</p>`;
+            });
+    </script>
+
+</body>
+</html>

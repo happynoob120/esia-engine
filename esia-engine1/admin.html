@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        :root {
+            --bg-color: #1a1a1d;
+            --surface-color: #2c2c34;
+            --surface-light: #3a3a44;
+            --primary-color: #9d4edd;
+            --text-color-primary: #f5f5f5;
+            --text-color-secondary: #b3b3b3;
+            --border-color: #44444f;
+            --success-color: #5CF68B;
+            --error-color: #F65C5C;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color-primary);
+            margin: 0;
+            padding: 2rem;
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        #login-section {
+            max-width: 400px;
+            margin: 4rem auto;
+            background-color: var(--surface-color);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        #login-section h1 { color: var(--primary-color); margin-bottom: 1.5rem; }
+        .form-input {
+            width: 80%;
+            padding: 0.8rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-color-primary);
+            font-size: 1rem;
+        }
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(45deg, var(--primary-color), #c77dff);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .btn:hover { transform: scale(1.05); }
+        .btn-secondary { background: var(--surface-light); }
+        .btn-danger { background: var(--error-color); }
+        #error-message { color: var(--error-color); margin-top: 1rem; height: 1em; }
+        #dashboard { display: none; }
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .dashboard-header h1 { color: var(--primary-color); }
+        #logout-button { padding: 0.6rem 1.2rem; border: 1px solid var(--text-color-secondary); border-radius: 8px; background: transparent; color: var(--text-color-secondary); cursor: pointer; transition: all 0.3s ease; }
+        #logout-button:hover { background: var(--text-color-secondary); color: var(--surface-color); }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+        .stat-card { background-color: var(--surface-color); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border-color); text-align: center; }
+        .stat-card h2 { margin-top: 0; color: var(--text-color-secondary); font-size: 1.2rem; }
+        .stat-card .stat-number { font-size: 3rem; font-weight: 700; color: var(--primary-color); }
+        .admin-section { background-color: var(--surface-color); padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); margin-bottom: 2rem; }
+        .admin-section h2 { margin-top: 0; color: var(--primary-color); }
+        #visitor-log { list-style: none; padding: 0; max-height: 300px; overflow-y: auto; }
+        #visitor-log li { background-color: var(--surface-light); padding: 0.8rem; border-radius: 8px; margin-bottom: 0.5rem; font-family: monospace; }
+        #link-list { list-style: none; padding: 0; }
+        .link-item { display: flex; align-items: center; gap: 1rem; background-color: var(--surface-light); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+        .link-item div { flex-grow: 1; }
+        .link-item p { margin: 0; }
+        .link-item .link-title { font-weight: 600; }
+        .link-item .link-url { font-size: 0.9rem; color: var(--text-color-secondary); }
+        #add-link-form { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+        #add-link-form input { flex-grow: 1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section id="login-section">
+            <h1>Admin Login</h1>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 1.5rem;">
+                <p id="captcha-text" style="font-family: monospace; font-size: 1.5rem; letter-spacing: 5px; text-decoration: line-through; color: #f5f5f5; background-color: #44444f; padding: 5px 10px; border-radius: 5px; user-select: none;"></p>
+                <button id="refresh-captcha" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 1.2rem;">⟳</button>
+            </div>
+            <input type="text" id="captcha-input" class="form-input" placeholder="Enter CAPTCHA">
+            <input type="password" id="password" class="form-input" placeholder="Enter password">
+            <br>
+            <button id="login-button" class="btn">Login</button>
+            <p id="error-message"></p>
+        </section>
+
+        <section id="dashboard">
+            <div class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+                <button id="logout-button">Logout</button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h2>Total Unique Visitors</h2>
+                    <p id="total-visitors" class="stat-number">0</p>
+                </div>
+                <div class="stat-card">
+                    <h2>Users Online</h2>
+                    <p id="online-users" class="stat-number">0</p>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h2>Live Visitor Log</h2>
+                <ul id="visitor-log"></ul>
+            </div>
+
+            <div class="admin-section">
+                <h2>Content Management (Search Links)</h2>
+                <div id="link-list"></div>
+                <div id="add-link-form">
+                    <input type="text" id="link-title" class="form-input" placeholder="Title (e.g., Play Chess)">
+                    <input type="url" id="link-url" class="form-input" placeholder="URL (e.g., https://chess.com)">
+                    <input type="text" id="link-tags" class="form-input" placeholder="Tags (comma, separated)">
+                    <button id="add-link-button" class="btn">Add Link</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // --- FIREBASE CONFIG ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyBY2tRA040jyr1H70mz5LMLQlZxyWuk6xg",
+            authDomain: "esiaadmin-56006.firebaseapp.com",
+            projectId: "esiaadmin-56006",
+            storageBucket: "esiaadmin-56006.appspot.com",
+            messagingSenderId: "719882662561",
+            appId: "1:719882662561:web:7f7d3089a1e5c2d17c36e0",
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // --- DOM ELEMENTS ---
+        const loginSection = document.getElementById('login-section');
+        const dashboard = document.getElementById('dashboard');
+        const loginButton = document.getElementById('login-button');
+        const passwordInput = document.getElementById('password');
+        const errorMessage = document.getElementById('error-message');
+        const logoutButton = document.getElementById('logout-button');
+        const totalVisitorsEl = document.getElementById('total-visitors');
+        const onlineUsersEl = document.getElementById('online-users');
+        const visitorLogEl = document.getElementById('visitor-log');
+        const linkListEl = document.getElementById('link-list');
+        const addLinkButton = document.getElementById('add-link-button');
+
+        // NEW CAPTCHA ELEMENTS
+        const captchaTextEl = document.getElementById('captcha-text');
+        const captchaInput = document.getElementById('captcha-input');
+        const refreshCaptchaBtn = document.getElementById('refresh-captcha');
+
+        const correctPassword = "ammRG69";
+        let generatedCaptcha = "";
+
+        // --- CAPTCHA FUNCTIONS ---
+        function generateCaptcha() {
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            let result = "";
+            for (let i = 0; i < 6; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            generatedCaptcha = result;
+            captchaTextEl.textContent = generatedCaptcha;
+        }
+
+        // --- AUTHENTICATION ---
+        if (sessionStorage.getItem('isAdmin') === 'true') {
+            showDashboard();
+        } else {
+            // Generate a CAPTCHA when the page first loads
+            generateCaptcha();
+        }
+
+        loginButton.addEventListener('click', handleLogin);
+        passwordInput.addEventListener('keypress', (e) => e.key === 'Enter' && handleLogin());
+        // Listen for the Enter key on the CAPTCHA input too
+        captchaInput.addEventListener('keypress', (e) => e.key === 'Enter' && handleLogin()); 
+        // Add event listener for the refresh button
+        refreshCaptchaBtn.addEventListener('click', generateCaptcha);
+
+        logoutButton.addEventListener('click', () => {
+            sessionStorage.removeItem('isAdmin');
+            window.location.reload();
+        });
+
+        function handleLogin() {
+            const userPassword = passwordInput.value;
+            const userCaptcha = captchaInput.value;
+
+            // CHECK BOTH PASSWORD AND CAPTCHA
+            if (userPassword === correctPassword && userCaptcha === generatedCaptcha) {
+                sessionStorage.setItem('isAdmin', 'true');
+                showDashboard();
+            } else {
+                errorMessage.textContent = 'Incorrect password or CAPTCHA.';
+                passwordInput.style.border = '1px solid var(--error-color)';
+                captchaInput.style.border = '1px solid var(--error-color)';
+                // Generate a new CAPTCHA on failure for security
+                generateCaptcha(); 
+            }
+        }
+
+        function showDashboard() {
+            loginSection.style.display = 'none';
+            dashboard.style.display = 'block';
+            listenForUpdates();
+        }
+
+        // --- REAL-TIME DASHBOARD LOGIC ---
+        function listenForUpdates() {
+            // Presence & Visitor Log
+            db.collection('presence').onSnapshot(snapshot => {
+                const now = Date.now();
+                const twoMinutes = 2 * 60 * 1000;
+                let onlineCount = 0;
+                
+                totalVisitorsEl.textContent = snapshot.size;
+                visitorLogEl.innerHTML = '';
+
+                snapshot.docs.forEach(doc => {
+                    const user = doc.data();
+                    const isOnline = (now - user.lastSeen) < twoMinutes;
+                    if (isOnline) onlineCount++;
+
+                    const logItem = document.createElement('li');
+                    logItem.textContent = `ID: ${doc.id} | Last Seen: ${new Date(user.lastSeen).toLocaleTimeString()} | Status: ${isOnline ? 'Online' : 'Offline'}`;
+                    logItem.style.color = isOnline ? 'var(--success-color)' : 'var(--text-color-secondary)';
+                    visitorLogEl.prepend(logItem);
+                });
+                onlineUsersEl.textContent = onlineCount;
+            });
+
+            // Link Management
+            db.collection('links').onSnapshot(snapshot => {
+                linkListEl.innerHTML = '';
+                snapshot.docs.forEach(doc => {
+                    const link = doc.data();
+                    const linkId = doc.id;
+                    const linkEl = document.createElement('div');
+                    linkEl.classList.add('link-item');
+                    linkEl.innerHTML = `
+                        <div>
+                            <p class="link-title">${link.title}</p>
+                            <p class="link-url">${link.url}</p>
+                            <p class="link-tags">Tags: ${link.tags}</p>
+                        </div>
+                        <button class="btn btn-danger" data-id="${linkId}">Delete</button>
+                    `;
+                    linkListEl.appendChild(linkEl);
+                });
+            });
+        }
+
+        // --- CRUD OPERATIONS FOR LINKS ---
+        addLinkButton.addEventListener('click', () => {
+            const title = document.getElementById('link-title').value.trim();
+            const url = document.getElementById('link-url').value.trim();
+            const tags = document.getElementById('link-tags').value.trim();
+
+            if (title && url && tags) {
+                db.collection('links').add({ title, url, tags })
+                    .then(() => {
+                        document.getElementById('link-title').value = '';
+                        document.getElementById('link-url').value = '';
+                        document.getElementById('link-tags').value = '';
+                    })
+                    .catch(e => console.error("Error adding link: ", e));
+            } else {
+                alert('Please fill out all fields.');
+            }
+        });
+
+        linkListEl.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON' && e.target.dataset.id) {
+                const linkId = e.target.dataset.id;
+                if (confirm('Are you sure you want to delete this link?')) {
+                    db.collection('links').doc(linkId).delete();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

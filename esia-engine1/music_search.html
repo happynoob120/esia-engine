@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Music Search - Esia Engine</title>
+  <style>
+    body { margin:0; background:#0d0d12; color:#fff; font-family:Arial, sans-serif; display:flex; }
+    /* Sidebar */
+    .sidebar {
+      width:220px; background:#111; padding:20px; height:100vh;
+      display:flex; flex-direction:column; gap:16px;
+    }
+    .sidebar h2 { color:#b57bff; margin:0 0 20px; }
+    .sidebar a { color:#aaa; text-decoration:none; padding:8px 12px; border-radius:6px; display:block; }
+    .sidebar a:hover, .sidebar .active { background:#2a2a35; color:#fff; }
+    /* Main */
+    .main { flex:1; padding:20px; }
+    .searchbar { display:flex; gap:10px; margin-bottom:20px; }
+    .searchbar input {
+      flex:1; padding:10px; border:none; border-radius:20px; background:#222; color:#fff;
+    }
+    .searchbar button {
+      padding:10px 16px; border:none; border-radius:20px; background:#b57bff; color:#fff; cursor:pointer;
+    }
+    .results { display:grid; gap:12px; }
+    .music-card {
+      display:flex; gap:10px; background:#1a1a1f; padding:10px; border-radius:8px;
+      align-items:center;
+    }
+    .music-card img { width:60px; height:60px; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Esia Engine</h2>
+    <a href="index.html">Homepage</a>
+    <a href="music.html" class="active">Music Search</a>
+    <a href="about.html">About</a>
+    <a href="settings.html">Settings</a>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="searchbar">
+      <input type="text" id="query" placeholder="Search for music...">
+      <button onclick="searchMusic()">Search</button>
+    </div>
+    <div id="results" class="results"></div>
+  </div>
+
+  <script>
+    async function searchMusic() {
+      const q = document.getElementById('query').value;
+      if(!q) return;
+      const url = `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=song&limit=10`;
+      const res = await fetch(url);
+      const data = await res.json();
+      let html = "";
+      data.results.forEach(t => {
+        html += `
+          <div class="music-card">
+            <img src="${t.artworkUrl100}">
+            <div>
+              <b>${t.trackName}</b><br>
+              <small>${t.artistName}</small><br>
+              <audio controls src="${t.previewUrl}"></audio>
+            </div>
+          </div>`;
+      });
+      document.getElementById('results').innerHTML = html || "No results.";
+    }
+  </script>
+</body>
+</html>

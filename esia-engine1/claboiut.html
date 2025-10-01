@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Catalog</title>
+    <style>
+        /* General Reset and Typography */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: #f4f6f9; /* Light, professional background */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header (Top Bar) */
+        .top {
+            /* Use a modern, deep primary color */
+            background-color: #007bff; /* Professional Blue */
+            /* Use relative units for better responsiveness */
+            width: 100%;
+            height: 5rem; /* Reduced height for a sleeker look */
+            
+            /* Center content vertically */
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+        }
+
+        .top a {
+            color: #ffffff; /* White text for contrast */
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600; /* Bolder for visibility */
+            letter-spacing: 0.5px;
+            
+            /* Hover effect for professionalism */
+            transition: color 0.3s ease;
+        }
+
+        .top a:hover {
+            color: #cce5ff; /* Lighter shade on hover */
+        }
+
+        /* Course Buttons Container */
+        .Cources {
+            /* Keep the .Cources div structure but use it as a layout container */
+            padding: 3rem 2rem;
+            display: flex; /* Arrange courses horizontally */
+            gap: 20px; /* Space between buttons */
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+            max-width: 1200px; /* Limit width for focused content */
+            margin: 0 auto; /* Center the content */
+        }
+
+        /* Individual Course Links and Buttons */
+        .Cources + a { /* Selects <a> tags immediately following .Cources */
+            margin: 10px 0; /* Add margin for spacing */
+            display: block; /* Make <a> a block element to take up space */
+            text-decoration: none; /* Remove underline from <a> */
+        }
+        
+        .Cources + a button {
+            /* Reset button default styles */
+            border: none;
+            cursor: pointer;
+            color: purple;
+            
+            
+            /* Professional styling */
+            background-color: #ffffff; /* White button background */
+            color: #007bff; /* Primary blue text */
+            padding: 1rem 1.5rem;
+            text-align: left; /* Align text left for a card-like look */
+            font-size: 1.1rem;
+            font-weight: 500;
+            
+            /* Modern button shape and shadow */
+            border-radius: 8px; /* Rounded corners */
+            border: 1px solid #ced4da; /* Light border */
+            width: 250px; /* Fixed width for uniformity (can be relative if needed) */
+            height: 100px; /* Fixed height for uniformity */
+            
+            /* Transition for hover effect */
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .Cources + a button:hover {
+            /* Hover effect: lift and emphasize */
+            background-color: #e9ecef; /* Subtle darker background */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Clearer shadow */
+            transform: translateY(-2px); /* Slight lift */
+            color: #0056b3; /* Darker blue text */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top">
+        <a href="ESIA-ENGINE1/circuitlearn.html">Home</a>
+    </div>
+    
+    <div class="Cources">
+        <a href="#">
+            <button>Learn Basic of Arduino</button>
+        </a>
+        <a href="#">
+            <button>Esp Intro</button>
+        </a>
+    </div>
+
+</body>
+</html>

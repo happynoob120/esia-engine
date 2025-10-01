@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CraftCore InstaFrame</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #111;
+      color: #fff;
+    }
+    header {
+      background: #181818;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      border-bottom: 2px solid #FFD700;
+      text-shadow: 0 0 5px #FFD700;
+    }
+    .upload {
+      text-align: center;
+      margin: 30px 0;
+    }
+    .upload input[type="file"] {
+      display: none;
+    }
+    .upload label {
+      background: #FFD700;
+      color: #111;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 0 10px #FFD700;
+    }
+    .feed {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      padding: 20px;
+    }
+    .post {
+      background: #222;
+      border-radius: 10px;
+      width: 320px;
+      box-shadow: 0 0 10px #000;
+      overflow: hidden;
+    }
+    .post img {
+      width: 100%;
+      display: block;
+    }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 15px;
+    }
+    .actions button {
+      background: none;
+      border: none;
+      color: #FFD700;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .caption {
+      padding: 0 15px 10px;
+      font-size: 14px;
+      color: #ccc;
+    }
+    .comment-box {
+      display: flex;
+      padding: 10px 15px;
+      border-top: 1px solid #333;
+    }
+    .comment-box input {
+      flex: 1;
+      padding: 6px;
+      border: none;
+      border-radius: 4px;
+      background: #333;
+      color: #fff;
+    }
+    .comment-box button {
+      margin-left: 10px;
+      background: #FFD700;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      color: #111;
+      font-weight: bold;
+    }
+    .comments {
+      padding: 0 15px 10px;
+      font-size: 13px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <header>⚡ CraftCore InstaFrame</header>
+
+  <div class="upload">
+    <label for="uploadInput">Upload Your Project</label>
+    <input type="file" id="uploadInput" accept="image/*" />
+  </div>
+
+  <div class="feed" id="feed"></div>
+
+  <script>
+    const uploadInput = document.getElementById("uploadInput");
+    const feed = document.getElementById("feed");
+
+    uploadInput.addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const post = document.createElement("div");
+        post.className = "post";
+
+        const img = document.createElement("img");
+        img.src = e.target.result;
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const likeBtn = document.createElement("button");
+        likeBtn.textContent = "❤️ Like";
+        likeBtn.onclick = () => {
+          likeBtn.textContent = "💖 Liked";
+        };
+
+        const shareBtn = document.createElement("button");
+        shareBtn.textContent = "🔗 Share";
+
+        actions.appendChild(likeBtn);
+        actions.appendChild(shareBtn);
+
+        const caption = document.createElement("div");
+        caption.className = "caption";
+        caption.textContent = "CraftCore creation ✨";
+
+        const comments = document.createElement("div");
+        comments.className = "comments";
+
+        const commentBox = document.createElement("div");
+        commentBox.className = "comment-box";
+
+        const input = document.createElement("input");
+        input.placeholder = "Add a comment...";
+
+        const postBtn = document.createElement("button");
+        postBtn.textContent = "Post";
+        postBtn.onclick = () => {
+          if (input.value.trim()) {
+            comments.innerHTML += `<div>💬 ${input.value}</div>`;
+            input.value = "";
+          }
+        };
+
+        commentBox.appendChild(input);
+        commentBox.appendChild(postBtn);
+
+        post.appendChild(img);
+        post.appendChild(actions);
+        post.appendChild(caption);
+        post.appendChild(comments);
+        post.appendChild(commentBox);
+
+        feed.prepend(post);
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>

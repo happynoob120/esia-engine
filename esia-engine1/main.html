@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esia Engine</title> <small>Version: 1.1.1</small>
+    <title>Welcome!</title>
+    <link rel="icon" type="image/png" href="../photoskhikhi/logo.png">
+    <!-- Promotion Banner -->
+     <div class="promo-banner">
+        <div class="banner-content">
+     </div>
+     <div class="banner-image">
+     <img src="photoskhikhi\banner6.png" alt="Esia Engine Banner">
+     </div>
+     </div>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+        <aside class="left-panel">
+            <div class="site-header">
+                <img src="../photoskhikhi/logo.png" alt="LOGO UNAVAILABLE" width="80" height="80">
+                <h1>Esia Engine</h1>
+            </div>
+            
+            <nav id="pagesesia" class="panel-nav">
+                <a href="#" class="nav-item active">Homepage</a>
+                <a href="about.html" class="nav-item">About</a>
+                <a href="#" id="settingsBtn" class="nav-item">Settings</a>
+            </nav>
+            
+            <div id="additionalFeatures" class="panel-section">
+                <h2>Tools</h2>
+                <ul>
+                    <li><a href="serial_monitor.html">Serial Monitor</a></li>
+                    <li><a href="newtext_editor.html">Text Editor</a></li>
+                    <li><a href="calculator.html">Calculator (scientific also)</a></li>
+                </ul>
+                <h4>Games</h4>
+                <ul>
+                    <li><a href="snake_game.html">Snake Game</a></li>
+                    <li><a href="gameone.html">Tetris Rush</a></li>
+                    <li><a href="perfcircgame.html">Perfect Circle</a></li>
+                </ul>
+                <b><h3>WebPages</h3></b>
+                <ul>
+                    <li><a href="circuitlearn.html">Circuit Robo</a></li>
+                    <li><a href="astrolearn\astrolearn.html">AstroLearn</a></li>
+                </ul>
+            </div>
+            
+            <div id="searchHistory" class="panel-section">
+                <h2>Search History</h2>
+                <ul id="searchHistoryList"></ul>
+                <button onclick="clearSearchHistory()" class="clear-btn">Clear History</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="search-area-main">
+                <input type="text" id="searchBox" placeholder="Search...">
+                <button onclick="searchFunction()">Search</button>
+            </div>
+            
+            <div class="notification-container">
+                <button id="notificationBell" class="bell-btn">
+                    <i class="fas fa-bell"></i>
+                    <span id="notificationDot" class="notification-dot"></span>
+                </button>
+            </div>
+
+            <div class="results-grid">
+                <div class="results-card">
+                    <h2 class="gemini-overview">Direct Answer</h2>
+                    <div id="aiResults"></div>
+                </div>
+
+                <div class="results-card">
+                    <h2>Wikipedia Results</h2>
+                    <div id="wikiResults"></div>
+                </div>
+
+                <div class="results-card">
+                    <h2>YouTube Results</h2>
+                    <div id="youtubeResults"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Settings</h2>
+            <div class="setting-option">
+                <label for="bgColor">Background Color:</label>
+                <input type="color" id="bgColor" name="bgColor">
+            </div>
+            <div class="setting-option">
+                <label for="textSize">Text Size (px):</label>
+                <input type="range" id="textSize" name="textSize" min="12" max="20" step="1">
+                <span id="textSizeValue">16px</span>
+            </div>
+            <div class="setting-option">
+                <label for="fontSelector">Font:</label>
+                <select id="fontSelector" name="fontSelector">
+                    <option value="'Inter', sans-serif">Inter (Default)</option>
+                    <option value="'Roboto', sans-serif">Roboto</option>
+                    <option value="'Open Sans', sans-serif">Open Sans</option>
+                    <option value="'Lato', sans-serif">Lato</option>
+                </select>
+            </div>
+            <button id="saveSettings">Save</button>
+            <button id="resetSettings" class="reset-btn">Reset</button>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Insights - Tutorials</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter for a professional look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for the search bar -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Apply Inter font globally */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-900 leading-normal tracking-normal flex flex-col min-h-screen">
+
+    <!-- Main Content Area for Tutorials -->
+    <main class="flex-grow container mx-auto px-4 py-16">
+        <h1 class="text-5xl md:text-6xl font-extrabold text-blue-800 mb-12 text-center drop-shadow-md">
+            Our Latest Tech Tutorials
+        </h1>
+
+        <!-- Search Bar Section -->
+        <div class="mb-12 flex justify-center">
+            <div class="relative w-full max-w-2xl">
+                <input
+                    type="text"
+                    placeholder="Search for tutorials..."
+                    class="w-full p-4 pl-12 border border-gray-300 rounded-full shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-lg"
+                />
+                <!-- Search Icon from Lucide Icons -->
+                <div class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Tutorial Card 1 -->
+            <div class="bg-white rounded-lg shadow-xl overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                <img src="..\photoskhikhi\leanardo.jpg" alt="AI Basics" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-blue-700 mb-3">What is Arduino</h3>
+                    <p class="text-gray-700 text-base mb-4">
+                        Starting to learn about arduino
+                    </p>
+                    <div class="flex items-center justify-between text-gray-500 text-sm mb-4">
+                        <span>By Ekagr Khanna</span>
+                        <span>July 31, 2025</span>
+                    </div>
+                    <a href="C:\Users\acer\OneDrive\Documents\esia engine\RoboLearn\one.html" style="text-decoration: none; color: darkblue;">Start Tutorial</a> 
+                </div>
+            </div>
+
+            <!-- Tutorial Card 2 -->
+            <div class="bg-white rounded-lg shadow-xl overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                <img src="..\photoskhikhi\Arduino_khi.jpg" alt="Quantum Computing Intro" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-blue-700 mb-3">No Project Ideas?</h3>
+                    <p class="text-gray-700 text-base mb-4">
+                        No Ideas?? Come here over 100+ Ideas
+                    </p>
+                    <div class="flex items-center justify-between text-gray-500 text-sm mb-4">
+                        <span>By Ekagr Khanna</span>
+                        <span>August 08, 2025</span>
+                    </div>
+                    <a href="C:\Users\acer\OneDrive\Documents\esia engine\RoboLearn\ideas.html" style="text-decoration: none; color: darkblue;">Start Tutorial</a>
+                </div>
+            </div>
+
+            <!-- Tutorial Card 3 -->
+            <div class="bg-white rounded-lg shadow-xl overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                <img src="https://placehold.co/600x400/A7E7C7/333333?text=Cybersecurity+Web" alt="Cybersecurity for Web" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-blue-700 mb-3">Essential Cybersecurity for Web Developers</h3>
+                    <p class="text-gray-700 text-base mb-4">
+                        Fortify your web applications with crucial cybersecurity practices. Learn about common vulnerabilities and how to prevent them.
+                    </p>
+                    <div class="flex items-center justify-between text-gray-500 text-sm mb-4">
+                        <span>By Robert Brown</span>
+                        <span>July 15, 2025</span>
+                    </div>
+                    <button class="w-full bg-green-500 text-white py-3 rounded-full hover:bg-green-600 transition duration-300" onclick="alert('Starting tutorial on Cybersecurity!')">
+                        Start Tutorial
+                    </button>
+                </div>
+            </div>
+
+            <!-- Additional Tutorial Card 4 -->
+            <div class="bg-white rounded-lg shadow-xl overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                <img src="https://placehold.co/600x400/A7E7C7/333333?text=Python+Automation" alt="Python Automation" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-blue-700 mb-3">Python for Automation: Scripting Basics</h3>
+                    <p class="text-gray-700 text-base mb-4">
+                        Automate repetitive tasks and boost your productivity with this introductory tutorial to Python scripting.
+                    </p>
+                    <div class="flex items-center justify-between text-gray-500 text-sm mb-4">
+                        <span>By Alice Wonderland</span>
+                        <span>July 10, 2025</span>
+                    </div>
+                    <button class="w-full bg-green-500 text-white py-3 rounded-full hover:bg-green-600 transition duration-300" onclick="alert('Starting tutorial on Python Automation!')">
+                        Start Tutorial
+                    </button>
+                </div>
+            </div>
+
+            <!-- Additional Tutorial Card 5 -->
+            <div class="bg-white rounded-lg shadow-xl overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                <img src="https://placehold.co/600x400/A7E7C7/333333?text=Cloud+Computing" alt="Cloud Computing" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-blue-700 mb-3">Introduction to Cloud Computing with AWS</h3>
+                    <p class="text-gray-700 text-base mb-4">
+                        Get a foundational understanding of cloud computing concepts and how to deploy basic services on Amazon Web Services.
+                    </p>
+                    <div class="flex items-center justify-between text-gray-500 text-sm mb-4">
+                        <span>By Bob Builder</span>
+                        <span>July 5, 2025</span>
+                    </div>
+                    <button class="w-full bg-green-500 text-white py-3 rounded-full hover:bg-green-600 transition duration-300" onclick="alert('Starting tutorial on Cloud Computing!')">
+                        Start Tutorial
+                    </button>
+                </div>
+            </div>
+
+            <!-- Additional Tutorial Card 6 -->
+            <div class="bg-white rounded-lg shadow-xl overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                <img src="https://placehold.co/600x400/A7E7C7/333333?text=Data+Science" alt="Data Science" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-blue-700 mb-3">Data Science Fundamentals: A Practical Approach</h3>
+                    <p class="text-gray-700 text-base mb-4">
+                        Explore the basics of data analysis, visualization, and interpretation using popular data science tools.
+                    </p>
+                    <div class="flex items-center justify-between text-gray-500 text-sm mb-4">
+                        <span>By Charlie Chaplin</span>
+                        <span>June 30, 2025</span>
+                    </div>
+                    <button class="w-full bg-green-500 text-white py-3 rounded-full hover:bg-green-600 transition duration-300" onclick="alert('Starting tutorial on Data Science!')">
+                        Start Tutorial
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultrasonic Sensor with Arduino - Complete Tutorial</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            background-color: #f9f9f9; 
+            color: #333; 
+            line-height: 1.6; 
+        }
+        .container { 
+            max-width: 850px; 
+            margin: auto; 
+            background: white; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); 
+        }
+        h1, h2 { 
+            color: #007bff; 
+            border-bottom: 2px solid #ddd; 
+            padding-bottom: 5px; 
+        }
+        ul { padding-left: 20px; }
+        .code-container {
+            position: relative;
+            background: #2e2e2e;
+            padding: 15px;
+            border-radius: 6px;
+            color: white;
+            font-family: 'Courier New', monospace;
+            overflow: auto;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 5px;
+        }
+        .copy-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Interfacing Ultrasonic Sensor (HC-SR04) with Arduino</h1>
+
+        <h2>1. Introduction</h2>
+        <p>The **HC-SR04 ultrasonic sensor** measures **distance** using **sound waves**. It emits an ultrasonic pulse and calculates the time taken for the echo to return.</p>
+
+        <h2>2. Components Needed</h2>
+        <ul>
+            <li>Arduino Uno</li>
+            <li>HC-SR04 Ultrasonic Sensor</li>
+            <li>Jumper Wires</li>
+            <li>Breadboard</li>
+        </ul>
+
+        <h2>3. Connections</h2>
+        <ul>
+            <li><b>VCC →</b> Arduino **5V**</li>
+            <li><b>GND →</b> Arduino **GND**</li>
+            <li><b>Trig →</b> Arduino **D7**</li>
+            <li><b>Echo →</b> Arduino **D6**</li>
+        </ul>
+
+        <h2>4. Working Principle</h2>
+        <p>The **Ultrasonic Sensor** sends a high-frequency sound pulse, which bounces off an object and returns to the sensor. The sensor calculates the **distance** based on the time taken for the pulse to return.</p>
+
+        <h2>5. Arduino Code</h2>
+        <button class="copy-btn" onclick="copyCode('ultrasonicCode')">Copy Code</button>
+        <div class="code-container">
+            <pre id="ultrasonicCode">
+#include <Arduino.h>
+
+#define TRIG_PIN 7
+#define ECHO_PIN 6
+
+void setup() {
+    Serial.begin(9600);
+    pinMode(TRIG_PIN, OUTPUT);
+    pinMode(ECHO_PIN, INPUT);
+}
+
+void loop() {
+    digitalWrite(TRIG_PIN, LOW);
+    delayMicroseconds(2);
+    digitalWrite(TRIG_PIN, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(TRIG_PIN, LOW);
+
+    long duration = pulseIn(ECHO_PIN, HIGH);
+    float distance = duration * 0.034 / 2;
+
+    Serial.print("Distance: ");
+    Serial.print(distance);
+    Serial.println(" cm");
+
+    delay(500);
+}
+            </pre>
+        </div>
+
+        <h2>6. Applications</h2>
+        <ul>
+            <li>Obstacle detection in robotics</li>
+            <li>Smart automation systems</li>
+            <li>Distance measurement in various devices</li>
+        </ul>
+
+        <script>
+            function copyCode(id) {
+                let codeText = document.getElementById(id).innerText;
+                navigator.clipboard.writeText(codeText).then(() => {
+                    alert("Code copied to clipboard!");
+                }).catch(err => {
+                    console.error("Failed to copy code:", err);
+                });
+            }
+        </script>
+
+    </div>
+
+</body>
+</html>

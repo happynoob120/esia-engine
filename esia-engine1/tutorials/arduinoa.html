@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Animated Arduino Pinout</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    margin: 0;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    text-align: center;
+  }
+
+  /* Container for SVG diagram */
+  .svg-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px;
+  }
+
+  /* SVG styling */
+  svg {
+    width: 90%;
+    max-width: 600px;
+  }
+
+  /* Pin styles */
+  .pin {
+    fill: #444;
+    stroke: #222;
+    stroke-width: 2;
+    cursor: pointer;
+    transition: fill 0.3s, stroke 0.3s, transform 0.3s;
+  }
+
+  /* Highlight on hover */
+  .pin:hover {
+    fill: #ffd700;
+    stroke: #ffcc00;
+    transform: scale(1.2);
+    z-index: 10;
+  }
+
+  /* Explanation box */
+  #explanation {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 15px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    font-size: 1.1em;
+    min-height: 80px;
+    transition: all 0.3s ease;
+  }
+
+  /* Animated SVG glow effect (optional) */
+  .glow {
+    filter: url(#glowEffect);
+  }
+
+</style>
+</head>
+<body>
+
+<h1 style="text-align:center;">Animated Arduino UNO Pinout</h1>
+
+<div class="svg-container">
+  <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="glowEffect" x="-50%" y="-50%" width="200%" height="200%">
+        <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#ffd700"/>
+      </filter>
+    </defs>
+
+    <!-- Arduino outline -->
+    <rect x="50" y="50" width="500" height="300" rx="20" fill="#444" stroke="#222" stroke-width="4"/>
+
+    <!-- Digital pins 0-13 (top row) -->
+    <!-- Left side pins -->
+    <circle class="pin" cx="100" cy="55" r="10" data-pin="0" data-purpose="RX (Serial Receive)" />
+    <circle class="pin" cx="130" cy="55" r="10" data-pin="1" data-purpose="TX (Serial Transmit)" />
+    <circle class="pin" cx="160" cy="55" r="10" data-pin="2" data-purpose="PWM" />
+    <circle class="pin" cx="190" cy="55" r="10" data-pin="3" data-purpose="PWM" />
+    <circle class="pin" cx="220" cy="55" r="10" data-pin="4" data-purpose="Digital I/O" />
+    <circle class="pin" cx="250" cy="55" r="10" data-pin="5" data-purpose="PWM" />
+    <circle class="pin" cx="280" cy="55" r="10" data-pin="6" data-purpose="PWM" />
+    <circle class="pin" cx="310" cy="55" r="10" data-pin="7" data-purpose="Digital I/O" />
+
+    <!-- Right side pins -->
+    <circle class="pin" cx="490" cy="55" r="10" data-pin="8" data-purpose="Digital I/O" />
+    <circle class="pin" cx="460" cy="55" r="10" data-pin="9" data-purpose="PWM" />
+    <circle class="pin" cx="430" cy="55" r="10" data-pin="10" data-purpose="PWM, SPI CS" />
+    <circle class="pin" cx="400" cy="55" r="10" data-pin="11" data-purpose="SPI MOSI" />
+    <circle class="pin" cx="370" cy="55" r="10" data-pin="12" data-purpose="SPI MISO" />
+    <circle class="pin" cx="340" cy="55" r="10" data-pin="13" data-purpose="SPI SCK" />
+
+    <!-- Power and Analog pins at bottom -->
+    <!-- Power (left side) -->
+    <circle class="pin" cx="100" cy="370" r="10" data-pin="GND" data-purpose="Ground" />
+    <circle class="pin" cx="130" cy="370" r="10" data-pin="3.3V" data-purpose="3.3V Power" />
+    <circle class="pin" cx="160" cy="370" r="10" data-pin="5V" data-purpose="5V Power" />
+    <circle class="pin" cx="190" cy="370" r="10" data-pin="GND" data-purpose="Ground" />
+
+    <!-- Analog pins (right side) -->
+    <circle class="pin" cx="490" cy="370" r="10" data-pin="A0" data-purpose="Analog Input" />
+    <circle class="pin" cx="460" cy="370" r="10" data-pin="A1" data-purpose="Analog Input" />
+    <circle class="pin" cx="430" cy="370" r="10" data-pin="A2" data-purpose="Analog Input" />
+    <circle class="pin" cx="400" cy="370" r="10" data-pin="A3" data-purpose="Analog Input" />
+    <circle class="pin" cx="370" cy="370" r="10" data-pin="A4" data-purpose="Analog Input" />
+    <circle class="pin" cx="340" cy="370" r="10" data-pin="A5" data-purpose="Analog Input" />
+
+  </svg>
+</div>
+
+<div id="explanation">Hover over a pin to see its purpose.</div>
+
+<script>
+  const pins = document.querySelectorAll('.pin');
+  const explanation = document.getElementById('explanation');
+
+  const pinDescriptions = {
+    "0": "Digital pin 0 (RX): Used for serial communication, receives data.",
+    "1": "Digital pin 1 (TX): Used for serial communication, transmits data.",
+    "2": "Digital pin 2: General purpose digital I/O, PWM capable.",
+    "3": "Digital pin 3: PWM capable.",
+    "4": "Digital pin 4: General purpose digital I/O.",
+    "5": "Digital pin 5: PWM capable.",
+    "6": "Digital pin 6: PWM capable.",
+    "7": "Digital pin 7: General purpose digital I/O.",
+    "8": "Digital pin 8: General purpose digital I/O.",
+    "9": "Digital pin 9: PWM capable.",
+    "10": "Digital pin 10: PWM, SPI chip select.",
+    "11": "Digital pin 11: SPI MOSI.",
+    "12": "Digital pin 12: SPI MISO.",
+    "13": "Digital pin 13: SPI SCK, built-in LED.",
+    "GND": "Ground pin, connect to ground.",
+    "3.3V": "Provides 3.3V power supply.",
+    "5V": "Provides 5V power supply.",
+    "A0": "Analog input 0.",
+    "A1": "Analog input 1.",
+    "A2": "Analog input 2.",
+    "A3": "Analog input 3.",
+    "A4": "Analog input 4.",
+    "A5": "Analog input 5."
+  };
+
+  pins.forEach(pin => {
+    pin.addEventListener('mouseenter', () => {
+      const pinId = pin.getAttribute('data-pin');
+      explanation.innerHTML = pinDescriptions[pinId] || "No description available.";
+      explanation.classList.add('show');
+    });
+    pin.addEventListener('mouseleave', () => {
+      explanation.innerHTML = 'Hover over a pin to see its purpose.';
+      explanation.classList.remove('show');
+    });
+  });
+</script>
+
+</body>
+</html>

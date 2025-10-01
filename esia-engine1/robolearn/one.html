@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is Arduino? - Tech Insights</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter for a professional look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Apply Inter font globally */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a7d9f7; /* Light blue */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #60a5fa; /* Deeper blue on hover */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 leading-normal tracking-normal">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-6 shadow-xl sticky top-0 z-50">
+        <div class="container mx-auto flex items-center justify-between">
+            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">
+                Understanding Arduino
+            </h1>
+            <nav>
+                <a href="https://www.arduino.cc/" target="_blank" class="px-5 py-2 bg-blue-500 rounded-full text-lg font-medium hover:bg-blue-400 transition duration-300 shadow-md">
+                    Official Website
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 py-12 md:py-16">
+
+        <!-- What is Arduino Section -->
+        <section class="bg-white rounded-xl shadow-2xl p-8 md:p-10 mb-12 transform transition-transform duration-300 hover:scale-[1.005]">
+            <h2 class="text-4xl font-bold text-blue-700 mb-6 border-b-4 border-blue-200 pb-3">
+                What is Arduino?
+            </h2>
+            <div class="md:flex md:space-x-8 items-center">
+                <div class="md:w-2/3">
+                    <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                        Arduino is an <strong class="text-blue-600">open-source electronics platform</strong> based on easy-to-use hardware and software. It's designed for anyone interested in creating interactive objects or environments. Whether you're an artist, designer, hobbyist, or student, Arduino provides a simple yet powerful way to bring your ideas to life.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                        At its core, an Arduino board is a <strong class="text-blue-600">microcontroller</strong> – a small computer on a single integrated circuit – that can be programmed to read inputs (like light on a sensor, a finger on a button, or a Twitter message) and turn them into outputs (activating a motor, turning on an LED, publishing something online).
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        The Arduino ecosystem includes both the physical programmable circuit board (the microcontroller) and a piece of software, or IDE (Integrated Development Environment), that runs on your computer. This IDE is used to write and upload computer code to the physical board.
+                    </p>
+                    <p class="mt-6 text-lg text-gray-700 leading-relaxed">
+                        Ready to dive deeper? Visit the official Arduino website's <a href="https://www.arduino.cc/en/Guide/HomePage" target="_blank" class="text-blue-500 hover:text-blue-700 hover:underline font-semibold transition duration-300">Getting Started guide</a>.
+                    </p>
+                </div>
+                <div class="md:w-1/3 mt-8 md:mt-0 flex justify-center">
+                    <img src="https://placehold.co/400x300/60A5FA/FFFFFF?text=Arduino+Board" alt="Generic Arduino Board" class="rounded-lg shadow-lg border-4 border-blue-100">
+                </div>
+            </div>
+        </section>
+
+        <!-- Arduino Forms (Types of Boards) Section -->
+        <section class="bg-white rounded-xl shadow-2xl p-8 md:p-10 transform transition-transform duration-300 hover:scale-[1.005]">
+            <h2 class="text-4xl font-bold text-blue-700 mb-6 border-b-4 border-blue-200 pb-3">
+                Popular Arduino Forms (Boards)
+            </h2>
+            <p class="text-lg text-gray-700 leading-relaxed mb-8">
+                Arduino comes in various "forms" or board types, each designed for different project needs, from simple blinking LEDs to complex robotics. Here are some of the most popular ones:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Arduino Uno -->
+                <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden border border-blue-100 transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                    <img src="C:\Users\acer\OneDrive\Documents\esia engine\photoskhikhi\Arduino_khi.jpg" alt="Arduino Uno Board" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-2">Arduino Uno</h3>
+                        <p class="text-gray-700 text-base mb-4">
+                            The most popular and recommended board for beginners. It's robust, easy to use, and has a large community for support. Great for learning the basics of electronics and programming.
+                        </p>
+                        <a href="https://www.arduino.cc/en/Main/Arduino_Board_Uno" target="_blank" class="inline-block bg-blue-500 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition duration-300">
+                            Learn More about Uno
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Arduino Nano -->
+                <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden border border-blue-100 transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                    <img src="C:\Users\acer\OneDrive\Documents\esia engine\photoskhikhi\nano.jpg" alt="Arduino Nano Board" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-2">Arduino Nano</h3>
+                        <p class="text-gray-700 text-base mb-4">
+                            A small, complete, and breadboard-friendly board based on the ATmega328. It's ideal for compact projects where space is a premium.
+                        </p>
+                        <a href="https://www.arduino.cc/en/Main/ArduinoBoardNano" target="_blank" class="inline-block bg-blue-500 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition duration-300">
+                            Learn More about Nano
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Arduino Mega -->
+                <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden border border-blue-100 transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                    <img src="C:\Users\acer\OneDrive\Documents\esia engine\photoskhikhi\mega.jpg" alt="Arduino Mega Board" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-2">Arduino Mega 2560</h3>
+                        <p class="text-gray-700 text-base mb-4">
+                            For more ambitious projects requiring many digital I/O pins, more memory, and more PWM outputs. Perfect for 3D printers and complex robotics.
+                        </p>
+                        <a href="https://www.arduino.cc/en/Main/ArduinoBoardMega2560" target="_blank" class="inline-block bg-blue-500 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition duration-300">
+                            Learn More about Mega
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Arduino Leonardo -->
+                <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden border border-blue-100 transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                    <img src="C:\Users\acer\OneDrive\Documents\esia engine\photoskhikhi\leanardo.jpg" alt="Arduino Leonardo Board" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-2">Arduino Leonardo</h3>
+                        <p class="text-gray-700 text-base mb-4">
+                            Unique for its built-in USB communication, allowing it to act as a mouse or keyboard to a connected computer.
+                        </p>
+                        <a href="https://www.arduino.cc/en/Main/ArduinoBoardLeonardo" target="_blank" class="inline-block bg-blue-500 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition duration-300">
+                            Learn More about Leonardo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Arduino Due -->
+                <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden border border-blue-100 transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                    <img src="C:\Users\acer\OneDrive\Documents\esia engine\photoskhikhi\due.jpg" alt="Arduino Due Board" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-2">Arduino Due</h3>
+                        <p class="text-gray-700 text-base mb-4">
+                            The first Arduino board based on a 32-bit ARM Cortex-M3 microcontroller, offering higher performance for more demanding applications.
+                        </p>
+                        <a href="https://www.arduino.cc/en/Main/ArduinoBoardDue" target="_blank" class="inline-block bg-blue-500 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition duration-300">
+                            Learn More about Due
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Explore All Boards -->
+                <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden border border-blue-100 flex flex-col justify-center items-center p-6 text-center transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                    <h3 class="text-2xl font-semibold text-blue-600 mb-4">Discover More Boards</h3>
+                    <p class="text-gray-700 text-base mb-6">
+                        Arduino offers a wide range of boards for every project and skill level.
+                    </p>
+                    <a href="https://www.arduino.cc/en/Main/Boards" target="_blank" class="inline-block bg-green-500 text-white px-6 py-3 rounded-full text-lg font-medium hover:bg-green-600 transition duration-300 shadow-md">
+                        View All Boards
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-gray-300 py-8 mt-12 shadow-inner">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-sm">&copy; 2025 Tech Insights. All rights reserved.</p>
+            <p class="text-sm mt-2">
+                Learn more at the <a href="https://www.arduino.cc/" target="_blank" class="text-blue-400 hover:text-blue-200 hover:underline transition duration-300">Official Arduino Website</a>.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
